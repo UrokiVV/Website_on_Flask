@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}
+Редактировать профиль
+{% endblock %}
+
+{% block content %}
+<h1>Редактируйте ваш профиль, {{current_user.username}}</h1>
+    <form method="post">
+        {{ form.hidden_tag() }}
+        <p>
+            {{ form.username.label }}
+            {{ form.username(size=32) }}
+        </p>
+        <p>
+            {{ form.email.label }}
+            {{ form.email(size=32) }}
+         </p>
+        <p>
+            {{ form.password.label }}
+            {{ form.password(size=32) }}
+        </p>
+        <p>
+            {{ form.confirm.label }}
+            {{ form.confirm(size=32) }}
+        </p>
+        <p>{{ form.submit() }}</p>
+
+        <div>
+            <!-- h3><strong>{{ message }}</strong></h3 -->
+            <h3><strong> Заполните все поля </strong></h3>
+        </div>
+    </form>
+
+{% endblock %}
